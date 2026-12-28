@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse, dispatch and settlement system | North Flash</title>
+<meta name="description" content="How the North Flash system stores and picks stock, assigns riders and settles each day's deliveries.">
+<meta name="theme-color" content="#2a1fff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400..700&amp;family=Zalando+Sans+Expanded:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="top"></div>
+<header class="site-header"><div class="wrap header-row">
+  <a class="brand" href="index.html"><svg viewBox="0 0 31 32" aria-hidden="true"><path d="M4 28 8 4h6l4 12L20 4h7l-4 24h-6l-4-12-2 12z"/></svg>North Flash</a>
+  <nav aria-label="Main">
+    <a href="index.html#services">Services</a>
+    <a href="system.html" aria-current="page">System</a>
+    <a href="index.html#company">Company</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero hero-sub"><div class="wrap">
+  <h1>The system behind the riders</h1>
+  <p class="lead">An order passes through three parts. Here is what each one decides, and what happens when the day does not go to plan.</p>
+  <p class="jump"><a href="#warehouse">Warehouse</a><a href="#dispatch">Dispatch</a><a href="#settlement">Settlement</a><a href="#problems">When it goes wrong</a></p>
+</div></section>
+
+<section class="band" id="warehouse"><div class="wrap split">
+  <div>
+    <h2>Warehouse</h2>
+    <p class="lead">Every shelf has a code and every item has a shelf. When orders come in, the system puts the stops in walking order so nobody crosses the floor twice.</p>
+    <table>
+      <caption>Sample pick list</caption>
+      <thead><tr><th>Stop</th><th>Shelf</th><th>Item</th><th class="n">Qty</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>A-07</td><td>Phone case, clear</td><td class="n">2</td></tr>
+        <tr><td>2</td><td>A-02</td><td>Face towel, set of 3</td><td class="n">1</td></tr>
+        <tr><td>3</td><td>C-03</td><td>Ground coffee, 250 g</td><td class="n">1</td></tr>
+        <tr><td>4</td><td>E-06</td><td>Mailer box, small</td><td class="n">1</td></tr>
+      </tbody>
+    </table>
+    <p>Each item is scanned at the shelf and again at packing. If the two scans disagree, the parcel does not leave.</p>
+  </div>
+  <figure><svg class="plan" viewBox="0 0 620 440" role="img" aria-label="Warehouse seen from above, with one walking route past four shelves to the packing bench">
+<rect class="floor" x="0" y="0" width="620" height="440" rx="16"/><rect class="rack" x="70" y="60" width="48" height="140" rx="4"/><path class="shelf" d="M70 95h48"/><path class="shelf" d="M70 130h48"/><path class="shelf" d="M70 165h48"/><rect class="rack" x="70" y="236" width="48" height="140" rx="4"/><path class="shelf" d="M70 271h48"/><path class="shelf" d="M70 306h48"/><path class="shelf" d="M70 341h48"/><text x="94" y="42">A</text><rect class="rack" x="174" y="60" width="48" height="140" rx="4"/><path class="shelf" d="M174 95h48"/><path class="shelf" d="M174 130h48"/><path class="shelf" d="M174 165h48"/><rect class="rack" x="174" y="236" width="48" height="140" rx="4"/><path class="shelf" d="M174 271h48"/><path class="shelf" d="M174 306h48"/><path class="shelf" d="M174 341h48"/><text x="198" y="42">B</text><rect class="rack" x="278" y="60" width="48" height="140" rx="4"/><path class="shelf" d="M278 95h48"/><path class="shelf" d="M278 130h48"/><path class="shelf" d="M278 165h48"/><rect class="rack" x="278" y="236" width="48" height="140" rx="4"/><path class="shelf" d="M278 271h48"/><path class="shelf" d="M278 306h48"/><path class="shelf" d="M278 341h48"/><text x="302" y="42">C</text><rect class="rack" x="382" y="60" width="48" height="140" rx="4"/><path class="shelf" d="M382 95h48"/><path class="shelf" d="M382 130h48"/><path class="shelf" d="M382 165h48"/><rect class="rack" x="382" y="236" width="48" height="140" rx="4"/><path class="shelf" d="M382 271h48"/><path class="shelf" d="M382 306h48"/><path class="shelf" d="M382 341h48"/><text x="406" y="42">D</text><rect class="rack" x="486" y="60" width="48" height="140" rx="4"/><path class="shelf" d="M486 95h48"/><path class="shelf" d="M486 130h48"/><path class="shelf" d="M486 165h48"/><rect class="rack" x="486" y="236" width="48" height="140" rx="4"/><path class="shelf" d="M486 271h48"/><path class="shelf" d="M486 306h48"/><path class="shelf" d="M486 341h48"/><text x="510" y="42">E</text><rect class="hit" x="70" y="306" width="48" height="35"/><rect class="hit" x="70" y="95" width="48" height="35"/><rect class="hit" x="278" y="131" width="48" height="35"/><rect class="hit" x="486" y="271" width="48" height="35"/>
+<path class="walk" d="M40 408H144V112V218H352V148V218H456V408H520"/><circle class="stop" cx="144" cy="320" r="14"/><text class="num" x="144" y="325">1</text><circle class="stop" cx="144" cy="112" r="14"/><text class="num" x="144" y="117">2</text><circle class="stop" cx="352" cy="148" r="14"/><text class="num" x="352" y="153">3</text><circle class="stop" cx="456" cy="288" r="14"/><text class="num" x="456" y="293">4</text>
+<rect class="bench" x="520" y="392" width="84" height="32" rx="6"/><text class="benchtext" x="562" y="413">Packing</text>
+<text x="40" y="430">Start</text></svg></figure>
+</div></section>
+
+<section class="volt" id="dispatch"><div class="wrap">
+  <div class="split top">
+    <h2>Dispatch</h2>
+    <p class="lead">The nearest rider is not always the fastest one. Before giving out a job, the system works out when each rider could really be at the door.</p>
+  </div>
+  <div class="board" tabindex="0" role="region" aria-label="Sample dispatch board"><table>
+    <caption>Sample dispatch board, 14:20</caption>
+    <thead><tr><th>Order</th><th>Going to</th><th>Rider</th><th>Now</th><th class="n">Promised</th><th class="n">Expected</th></tr></thead>
+    <tbody>
+      <tr><td>NF-2041</td><td>Bandar Kinrara</td><td>Rider A</td><td>On the road</td><td class="n">14:45</td><td class="n">14:31</td></tr>
+      <tr><td>NF-2042</td><td>Puchong Jaya</td><td>Rider B</td><td>Collecting</td><td class="n">14:50</td><td class="n">14:42</td></tr>
+      <tr class="late"><td>NF-2043</td><td>Subang Jaya</td><td>Rider C</td><td>Held in traffic</td><td class="n">14:40</td><td class="n">14:52</td></tr>
+      <tr><td>NF-2044</td><td>Bandar Kinrara</td><td>Rider A</td><td>On the road</td><td class="n">14:55</td><td class="n">14:38</td></tr>
+    </tbody>
+  </table></div>
+  <div class="three">
+    <div><h3>What it weighs</h3><p>Distance by road, jobs already on the bike, whether the parcel is packed, and the time we promised.</p></div>
+    <div><h3>When it combines</h3><p>Two parcels share a ride only if both still arrive on time. NF-2041 and NF-2044 go the same way, so Rider A has both.</p></div>
+    <div><h3>When a person steps in</h3><p>An order expected late, like NF-2043, goes to a dispatcher. They can move it, or call the customer first.</p></div>
+  </div>
+</div></section>
+
+<section class="ice" id="settlement"><div class="wrap split">
+  <div>
+    <h2>Settlement</h2>
+    <p class="lead">Sellers should not need a spreadsheet to find out what they earned. The statement is built from delivered orders, line by line.</p>
+    <ul class="ticks">
+      <li>Cash collected by riders is matched to orders before any payout</li>
+      <li>A fee appears only once its order has an outcome</li>
+      <li>Every line opens to the order behind it</li>
+      <li>Corrections are added as new lines, so past statements do not change</li>
+    </ul>
+  </div>
+  <div class="statement">
+    <h3>Sample seller statement</h3>
+    <table>
+      <tbody>
+        <tr><td>Cash on delivery, 18 orders</td><td class="n">1,240.00</td></tr>
+        <tr><td>Delivery, 18 at 7.00</td><td class="n">-126.00</td></tr>
+        <tr><td>Packing, 18 at 1.50</td><td class="n">-27.00</td></tr>
+        <tr><td>Return to shelf, 1 at 3.00</td><td class="n">-3.00</td></tr>
+      </tbody>
+      <tfoot><tr><td>Payout (RM)</td><td class="n">1,084.00</td></tr></tfoot>
+    </table>
+    <p class="note">Sample figures to show the layout. This is not a price list.</p>
+  </div>
+</div></section>
+
+<section class="night" id="problems"><div class="wrap">
+  <h2>When it goes wrong</h2>
+  <dl class="cases">
+    <div><dt>Nobody is home</dt><dd>The rider calls and waits a set time. If there is no answer, the parcel comes back and the seller chooses to retry or restock.</dd></div>
+    <div><dt>A bike breaks down</dt><dd>Its open jobs return to dispatch and go to the next rider who can still make the time.</dd></div>
+    <div><dt>The shelf is empty</dt><dd>The order stops at once, the seller is told, and that shelf is counted before it sells again.</dd></div>
+    <div><dt>The cash is short</dt><dd>The gap is tied to one order and one rider, and is settled before the payout is made.</dd></div>
+  </dl>
+  <p><a class="btn" href="index.html#company">Company details</a> <a class="mail" data-mail hidden>Email us</a></p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p><strong>North Flash Enterprise</strong><br>202603165096 (003863281-H)</p>
+  <p>Koi Kinrara, Bandar Puchong Jaya<br>47100 Puchong, Selangor</p>
+  <p><a href="system.html">Our system</a><br><a href="#top">Back to top</a></p>
+</div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
